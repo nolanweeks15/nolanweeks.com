@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nolan Weeks</title>
+<meta name="description" content="A resume you can play. Twenty small games about marketing systems, a web app and running a team of AI agents.">
+<link rel="canonical" href="https://nolanweeks.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nolan Weeks">
+<meta property="og:description" content="A resume you can play. All 100 yards of it.">
+<meta property="og:url" content="https://nolanweeks.com/">
+<meta property="og:image" content="https://nolanweeks.com/img/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/saira-extra-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<noscript><p style="padding:20px;font-size:20px">The games need JavaScript. <a href="resume/">The plain resume</a> does not.</p></noscript>
+<main>
+<section id="stage" aria-label="Pick a chapter">
+  <canvas id="base" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+  <div id="board"><h1>I'm Nolan. I build marketing systems, web apps and fake sports TV.</h1><p id="ask">You have the ball. Pick one to throw it to.</p></div>
+  <button class="rc" data-p="lab"><b>Trade Lab</b><span>a web app I run</span></button>
+  <button class="rc" data-p="job"><b>My day job</b><span>marketing systems</span></button>
+  <button class="rc" data-p="work"><b>How I work</b><span>me and 8 AI agents</span></button>
+  <button class="rc" data-p="film"><b>Game film</b><span>2014 to now</span></button>
+  <div id="count">0 of 100 yards</div>
+  <button class="btn" id="skip">Resume</button>
+</section>
+
+<!-- ============ TRADE LAB ============ -->
+<section class="chap" id="lab" data-ch="lab"><h2>Trade Lab</h2><p class="lead">Everybody in a fantasy football league swears their offer is fair. I built an app that settles it, on my own, with Claude Code.</p><div class="stops"></div></section>
+
+<section class="band turfb" id="trade" data-see="trade"><div class="in">
+  <h3>Talk one of these 27 people into a trade</h3>
+  <p class="lead">Pick somebody, tap players on both sides, and find a deal that helps your team and still gets a yes. Your team keeps every trade, so you can build a champion.</p>
+  <div class="toy"><div id="yard" role="group" aria-label="Pick who to trade with"></div>
+  <div class="rival"><span class="face" id="rf"></span><div><h4 id="rn"></h4><p id="rq"></p><div class="bub" id="rb" aria-live="polite"></div></div></div>
+  <div class="deal"><div class="ros" id="mine"></div><div class="ros" id="theirs"></div>
+   <div class="ans"><h4 id="yes">Pick a player from each side</h4><div class="meter"><div id="ym"></div></div><dl id="why"></dl><div class="row"><button class="btn hot" id="send">Send the offer</button><button class="btn line" id="find">Find me a deal</button></div><p id="tst" class="say">Your team is stacked at receiver and thin at running back.</p></div></div>
+  <div class="sea"><div class="two"><div><h4 class="big">Would this team win the league?</h4><div class="nums" style="margin-top:14px"><div><b id="oT"></b><span>to win it all</span></div><div><b id="oP"></b><span>to make the playoffs</span></div><div><b id="oG"></b><span>points a week since you took over</span></div></div><p id="oS" class="say" role="status" style="margin-top:12px"></p>
+   <div class="row"><button class="btn hot" id="psea">Play one season</button><button class="btn line" id="fresh">Start over</button></div></div>
+   <div><div id="hist" role="img" aria-label="How often your team wins each number of games"></div><p class="hk"><i></i>your team now <s></s>before you traded</p><p style="text-align:center;font-size:15px">Wins in a 14-game season</p></div></div>
+   <div id="sea" aria-hidden="true"></div><p id="seat" class="say" role="status"></p></div>
+  <div class="shop"><div><h4 class="big">Too much work? Ask everyone at once.</h4><p id="shopn">All 27 people, every one-for-one and two-for-two trade there is.</p></div><button class="btn hot" id="shop">Ask the whole league</button><div id="top3"></div></div></div>
+  <p class="real"><b>The real one:</b> all 27 are characters in Trade Lab's arcade, with their own faces, quirks and lines. The chance of a yes comes from the same kind of math the app uses: what the deal is worth to them, plus what it does to their lineup. The app also plays out seasons to find your title odds, the way this does. The players here are made up.</p>
+</div></section>
+
+<section class="band" id="blend" data-see="blend"><div class="in">
+  <h3>Try to ruin the answer</h3>
+  <p class="lead">Eight experts each say what one player is worth. Drag any of them somewhere ridiculous and watch how little the final number cares.</p>
+  <div class="toy desk"><div><div class="fad" id="fad"></div></div><div style="display:grid;gap:12px;align-content:center"><p>One value</p><div class="fig" id="bv"></div><p class="say" id="bs" role="status"></p><p>Your league gives</p><div class="tabs" id="fmt"></div><div class="row"><button class="btn line" id="bre">Put them back</button></div></div></div>
+  <p class="real"><b>The real one:</b> Trade Lab puts every published chart on the same scale and counts each one more when its scoring matches your league. The dot under each fader is how much that expert counts. These numbers are samples.</p>
+</div></section>
+
+<section class="band night" id="log-s" data-see="log"><div class="in">
+  <h3>179 releases in 94 days</h3>
+  <p class="lead">Every bar is a day, and every release has its own notes. Drag across them, or press play and watch it get built.</p>
+  <div class="toy"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h4 id="rd" style="font-size:34px"></h4><button class="btn hot" id="rp">Play the season</button></div>
+  <div id="bars" aria-hidden="true"></div><div class="ax"><span>Sep 25</span><span>Oct 25</span><span>Nov 24</span><span>Dec 27</span></div>
+  <input type="range" id="rr" aria-label="Pick a day">
+  <div class="tabs" id="big9"></div><ul id="rels" class="scr" aria-live="polite"></ul>
+  <details id="alld"><summary>Read all 179</summary><div class="scr"><table id="allt"></table></div></details></div>
+  <p class="real"><b>For the record:</b> these are the app's public release notes. Some of the releases are automatic weekly updates, which I also built.</p>
+</div></section>
+
+<section class="band pale" id="race" data-see="race"><div class="in">
+  <h3>Same app, same slow phone, one release apart</h3>
+  <p class="lead">People open Trade Lab on a phone minutes before a decision. Nobody waits. Start both and see which one you'd close.</p>
+  <div class="toy race"><div class="ph"><div class="sc" id="pa"><div>Loading</div></div><output id="ta">0.0</output><p>Before</p></div><div class="ph"><div class="sc" id="pb"><div>Loading</div></div><output id="tb2">0.0</output><p>After</p></div></div>
+  <div class="row" style="justify-content:center;margin-top:20px"><button class="btn hot" id="rg">Start both phones</button></div>
+  <p class="say" id="rv" style="text-align:center;margin-top:12px" role="status"></p>
+  <h4 style="margin-top:34px">What you'd see once it's open</h4><div class="tabs" id="tt" style="margin:12px 0 14px"></div><div class="two"><img id="ti" width="720" height="480" alt="" style="border-radius:6px;width:100%"><div style="align-self:center"><p id="tx" style="font-size:20px;max-width:30ch"></p><p style="margin-top:16px"><a class="btn hot" style="display:inline-flex;align-items:center;text-decoration:none" href="https://fftradelab.com" target="_blank" rel="noopener">Open fftradelab.com</a></p></div></div>
+</div></section>
+<section class="band out" data-next="lab"></section>
+
+<!-- ============ DAY JOB ============ -->
+<section class="chap" id="job" data-ch="job"><h2>My day job</h2><p class="lead">I run patient outreach for a healthcare software company. The hard part isn't sending messages. It's not sending the wrong ones.</p><div class="stops"></div></section>
+
+<section class="band" id="aud" data-see="aud"><div class="in">
+  <h3 id="ah">Text the people who are nearly out of coffee</h3>
+  <p class="lead" id="al">Only them.</p>
+  <div class="tabs" id="art" style="margin-top:20px"></div>
+  <div class="toy two"><div><div class="cups"><svg id="cups" role="img" aria-label="84 coffee customers drawn as cups. The fill shows how much coffee they have left."></svg></div><div class="key" id="ckey"></div></div>
+  <div class="pan"><h4>Text a customer if</h4><div class="rules" id="rls"></div><div class="row"><button class="btn line" id="radd">Add a condition</button><button class="btn hot" id="anext" hidden>Next round</button></div><div class="nums" id="anum"></div><p class="say" id="asay" role="status"></p><div><p class="cap">What you just wrote, in SQL</p><pre id="sql"></pre></div></div></div>
+  <p class="real"><b>The real one:</b> I decide who gets a message for a living, and help shape how teams make that choice. The coffee shop and its 84 customers are invented.</p>
+</div></section>
+
+<section class="band pale" id="lead-s" data-see="lead"><div class="in">
+  <h3>Sales has time for two calls. Pick the right two.</h3>
+  <p class="lead">Two of these five are ready to buy. Give points to what people do until the two real buyers rise to the top.</p>
+  <div class="toy two"><div id="leads"></div><div class="pan"><h4>Points for each thing they do</h4><div id="lsl"></div><button class="btn hot" id="lgo">Make the two calls</button><p class="say" id="lsay" role="status"></p></div></div>
+  <div class="toy lbk"><h4 class="big">Now do it with 200 people you have never met</h4><p>Same points, new leads. Sales can call the top 40, and 30 of the 200 are ready to buy. Move the sliders above and watch the orange dots.</p><div class="two" style="margin-top:16px"><div><p class="cap">Gets a call</p><div id="lb" role="img" aria-label="200 leads in order of score. Orange ones are buyers."></div><p class="cap">Never hears from you</p></div><div><div class="nums" id="lbn"></div><p id="lbs" class="say" role="status" style="margin-top:10px"></p></div></div></div>
+  <p class="real"><b>The real one:</b> I took over the HubSpot rollout at SlickText one month into the job and built its lead scoring, lifecycle stages, automation and dashboards. These five people don't exist.</p>
+</div></section>
+
+<section class="band turfb" id="rows" data-see="rows"><div class="in">
+  <h3>Four of these records are about to embarrass you</h3>
+  <p class="lead">This list goes out at noon. Tap the four that shouldn't be on it.</p>
+  <div class="toy"><div class="recs" id="recs"></div><p class="say" id="rsay" role="status" style="margin-top:14px">Four to find.</p></div>
+  <div class="toy"><h4 class="big">Now 10,000 rows, and you have a minute</h4><p style="max-width:62ch;margin:6px 0 16px">Nobody reads 10,000 rows. Turn on the rules that catch bad records. Some of these rules are bad ideas.</p><div class="tabs" id="tkr"></div><canvas id="tk" role="img" aria-label="10,000 records as small squares. Orange ones are caught, dark ones are good records your rules blamed."></canvas><div class="row" style="justify-content:space-between;gap:16px 30px"><div class="nums" id="tkn"></div><button class="btn hot" id="tkgo">Send the list</button></div><p class="say" id="tks" role="status" style="margin-top:12px">No rules yet.</p></div>
+  <p class="real"><b>Why it's here:</b> bad data is the least glamorous part of my job and the reason the rest of it works. All eight people are made up.</p>
+</div></section>
+
+<section class="band night" id="wall-s" data-see="wall"><div class="in">
+  <h3>Change one button. Watch 100 brands change.</h3>
+  <p class="lead">When every client has its own email, one small fix is 100 small fixes. Here is the old way and the new way.</p>
+  <div class="toy"><div class="row" style="margin-bottom:16px"><div class="tabs" id="wt"></div></div><div id="wall" class="old"></div><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))"><div class="msg" id="msg"></div><div><p style="margin:0 0 8px">Point every email's button at</p><div class="tabs" id="wc"></div><p id="wsay" class="say" role="status" style="margin-top:16px"></p></div></div></div>
+  <p class="real"><b>The real one:</b> I moved about 100 client brands onto one shared template with clear paths to reorder, confirm details, get the app or reach support, and every brand kept its own look. These brands are invented.</p>
+</div></section>
+<section class="band out" data-next="job"></section>
+
+<!-- ============ HOW I WORK ============ -->
+<section class="chap" id="work" data-ch="work"><h2>How I work</h2><p class="lead">I write the plan, make the calls and take the blame. Eight AI agents do the building and try to find what's wrong with it.</p><div class="stops"></div></section>
+
+<section class="band pale" id="team" data-see="team"><div class="in">
+  <h3>Send something through the team</h3>
+  <p class="lead">Pick a job and watch who gets up. At some point they'll need a decision from you.</p>
+  <div class="toy"><div class="tabs" id="tj"></div><div class="crew" id="crew" style="margin-top:20px"></div><ul id="tlog" aria-live="polite"></ul><div class="row" id="tdec" style="margin-top:10px"></div></div>
+  <div class="toy week"><div class="row" style="justify-content:space-between"><h4 class="big">Now run a whole week</h4><h4 id="wd" aria-live="polite"></h4></div><p style="max-width:64ch;margin:6px 0 14px">Six tickets, three agents a day, five days, and not enough of anything. Tap a ticket to put an agent on it.</p><div id="wt2"></div><p id="ws" class="say" role="status" style="margin-top:14px"></p><div class="row"><button class="btn" id="wgo"></button><button class="btn line" id="wgo2" hidden>Ship everything that is built</button></div></div>
+  <p class="real"><b>The real one:</b> this is how Trade Lab gets built, down to the rule about a third round of fixes. The agents don't have faces, so the arcade cast is standing in. The bugs in this replay are examples.</p>
+</div></section>
+
+<section class="band turfb" id="calls" data-see="calls"><div class="in">
+  <h3>You make the call</h3>
+  <p class="lead">Eight real decisions from building Trade Lab. Make yours, then see mine.</p>
+  <div class="toy call" id="call"></div>
+</div></section>
+
+<section class="band" id="looks" data-see="looks"><div class="in">
+  <h3>Three designs, one winner. Which would you ship?</h3>
+  <p class="lead">Before rebuilding Trade Lab I had the same app designed three ways, on the same screen with the same numbers. Two of them lost.</p>
+  <div class="toy looks" id="lk"></div><p class="say" id="lks" role="status" style="margin-top:22px;font-size:19px;max-width:62ch"></p>
+  <div class="two" style="margin-top:26px"><figure><img src="img/dir-first.webp" width="900" height="600" alt="An early Trade Lab screen: a plain pale page with one purple button" loading="lazy" style="border-radius:6px;border:2px solid var(--line)"></figure><div style="align-self:center"><h4>Where it started</h4><p class="lead" style="margin-top:6px">One box and one button. Before drawing anything new I wrote down what was wrong with the old one, starting with "it reads like a report."</p></div></div>
+</div></section>
+
+<section class="band pale" id="score" data-see="score"><div class="in">
+  <h3>I grade my own work in public</h3>
+  <p class="lead">Every week I lock Trade Lab's rankings before kickoff, then post how far off they were next to the expert consensus. Shorter miss wins.</p>
+  <div class="toy two"><div style="background:#fff;border-radius:6px;padding:18px"><div class="key" style="margin:0 0 10px"><span><svg viewBox="0 0 22 26"><circle cx="11" cy="13" r="8" fill="#ff5636"/></svg>Trade Lab</span><span><svg viewBox="0 0 22 26"><rect x="3" y="5" width="16" height="16" rx="3" fill="#2148e8"/></svg>Expert consensus</span></div><div class="dum" id="dum"></div><p style="font-size:15px;color:var(--mid);margin-top:10px">Average miss per player, in fantasy points. The scale starts at 5.4, not zero.</p></div>
+  <div class="pan"><h4>Six weeks in, what would you do with this page?</h4><div class="row" id="sopt"></div><p class="say" id="ssay" role="status"></p></div></div>
+</div></section>
+<section class="band out" data-next="work"></section>
+
+<!-- ============ GAME FILM ============ -->
+<section class="chap" id="film" data-ch="film"><h2>Game film</h2><p class="lead">Every good player watches the old tape. Mine starts at a grill.</p><div class="stops"></div></section>
+
+<section class="band night" id="reel" data-see="reel"><div class="in">
+  <h3>Roll the tape</h3>
+  <p class="lead">Sixteen frames, from cheesesteaks to software.</p>
+  <div class="toy"><div class="film"><div class="fr"><svg id="fsv" viewBox="0 0 320 220" aria-hidden="true"></svg><div aria-live="polite"><p class="yr" id="fy"></p><h4 id="ft"></h4><p id="fx2"></p></div></div></div>
+  <div class="yrs" id="yrs"></div><div class="row" style="margin-top:10px"><button class="btn line" id="fb">Back</button><button class="btn hot" id="fn">Next frame</button><button class="lnk" id="torun">I would rather run it than read it</button></div></div>
+</div></section>
+
+<section class="band hotb" id="shot" data-see="shot"><div class="in">
+  <h3>We lost by one point. Go fix it.</h3>
+  <p class="lead">Freshman year, my team played the faculty in a basketball tournament. We led after three quarters and were already talking about the next round. Then we lost by one.</p>
+  <div class="toy two"><div class="court"><svg id="ct" viewBox="0 0 560 330" role="img" aria-label="A basketball hoop and a shooter"></svg></div>
+  <div class="pan"><h4 id="sh">Down by one, last shot</h4><p>Stop the marker inside the orange.</p><div class="shotm"><s></s><i id="mk"></i></div><button class="btn hot" id="sb">Shoot</button><p class="say" id="ss" role="status"></p></div></div>
+  <p class="real"><b>What stuck:</b> it became the failure story I tell in interviews. I do things until they are completely finished, the right way.</p>
+</div></section>
+
+<section class="band" id="traps" data-see="traps"><div class="in">
+  <h3>Name that bad thought</h3>
+  <p class="lead">In 2019 I gave a short talk called "Have you ever?" about the ways people talk themselves into feeling terrible. Five ways, one question each.</p>
+  <div class="toy call" id="trap" style="background:var(--pale)"></div>
+</div></section>
+
+<section class="band pale" id="award" data-see="award"><div class="in">
+  <h3>Give a friend an award they didn't want</h3>
+  <p class="lead">I turn my group chats' fantasy stats into animated sports TV. The videos stay in the group chats, but you can use the stage.</p>
+  <div class="toy two"><div id="tv"><p id="tvt" aria-live="polite">And the award goes to...</p></div>
+  <div class="pan"><label style="display:grid;gap:6px"><span>Your friend's name</span><input type="text" id="an" maxlength="18" placeholder="Kevin" autocomplete="off"></label><label style="display:grid;gap:6px"><span>What they did</span><select id="ac"></select></label><button class="btn hot" id="ag">Open the envelope</button></div></div>
+  <p class="real"><b>The real ones:</b> The Golden Waiver Awards was a three-minute show for one 12-team league, with every trophy worked out from the season's stats. The Group Chat Bowl covered a pick'em contest like a national broadcast.</p>
+</div></section>
+<section class="band out" data-next="film"></section>
+
+<!-- ============ OVERTIME ============ -->
+<section class="chap" id="ot" data-ch="ot"><h2>Overtime</h2><p class="lead">Everything that didn't fit in regulation, a run through my whole career, and how this page has been watching you.</p><div class="stops"></div></section>
+
+<section class="band turfb" id="bench" data-see="bench"><div class="in">
+  <h3>The deep bench</h3>
+  <p class="lead">Smaller things I've made, started or argued about. Tap a few.</p>
+  <div class="toy bn" id="bn"></div>
+</div></section>
+
+<section class="band night" id="run-s" data-see="run"><div class="in">
+  <h3>Run my whole career in under a minute</h3>
+  <p class="lead">Five hundred yards from my first job to this year. Dodge what I dodged, jump the low ones, and pick up the skills on the way. Four downs, and every new job is a first down.</p>
+  <div class="toy"><canvas id="run" tabindex="0" role="img" aria-label="A running game. Use the left and right arrow keys to dodge and the space bar to jump."></canvas><div class="pan runp"><div><div class="nums"><div><b id="gy">0</b><span>yards this run</span></div><div><b id="gb">0</b><span>your best</span></div></div><div class="row" style="margin-top:14px"><button class="btn hot" id="gs">Hike</button><button class="btn line" id="gj">Jump</button></div><p class="say" id="gm" role="status" style="margin-top:12px">Drag or use the arrow keys. Tap or press space to jump.</p></div><div><h4>Skills picked up: <span id="gkn"></span></h4><ul id="gk"></ul></div></div></div>
+</div></section>
+
+<section id="how" class="band" style="background:#050820;color:#fff" data-see="how"><div class="in night" style="background:none">
+  <h3>So how did it know that?</h3>
+  <p class="lead">Every line from Dale and Rhonda came from a simple rule: if a visitor does this, say that. Here is your visit so far.</p>
+  <ul id="log"></ul>
+  <div class="try"><div class="rule"><h4 style="font-size:32px">Now you write one</h4><label>If the visitor<select id="ca"></select></label><label>then paint the field with<select id="tb"><option>HIRE NOLAN</option><option>NICE ARM</option><option>HI RECRUITER</option><option>NOLAN WEEKS</option></select></label><button class="btn hot" id="fire">Try my rule</button><p id="verdict" class="say" role="status">The field will change if your rule is true.</p></div><canvas id="mini" role="img" aria-label="Preview of the painted field"></canvas></div>
+  <p class="why">Watching what people do and answering with the right thing is my job. This site is me doing it to you.</p>
+  <p class="lead">This page doesn't save or send any of it. Close the tab and it's gone.</p>
+</div></section>
+
+<section id="box" class="band" data-see="box"><div class="in">
+  <h3>Resume</h3>
+  <div class="who"><img src="img/nolan.webp" width="208" height="208" alt="Nolan Weeks"><div><h4 style="font-size:36px">Nolan Weeks</h4><p>Lifecycle marketer and product builder</p><p><a href="https://www.linkedin.com/in/nolan-weeks-mba-360b20181" target="_blank" rel="noopener">Find me on LinkedIn</a></p><p><a href="resume/">Plain page</a> or <a href="resume/nolan-weeks-resume.pdf" download>PDF</a></p></div></div>
+  <div class="tabs" id="rt" style="margin:24px 0"></div><div id="rbody"></div>
+</div></section>
+
+<section id="report" class="band night" data-see="report"><div class="in">
+  <h3 style="margin:auto;text-align:center">Your post-game report</h3>
+  <div id="rep"></div>
+  <div class="row" style="justify-content:center;margin-top:26px"><a class="btn hot" style="display:inline-flex;align-items:center;text-decoration:none" href="https://www.linkedin.com/in/nolan-weeks-mba-360b20181" target="_blank" rel="noopener">Talk to Nolan on LinkedIn</a><button class="btn line" id="again">Back to the field</button></div>
+  <p class="foot" style="margin-inline:auto">Trade Lab is an independent tool and isn't affiliated with the NFL or any fantasy platform. The report is written from this visit only and disappears when you leave.</p>
+</div></section>
+</main>
+
+<aside id="booth" aria-label="Commentary">
+  <div id="drive" role="img" aria-label="Your drive: 0 of 100 yards"><div id="gone"></div><svg id="ballm" viewBox="0 0 34 26" aria-hidden="true"><path d="M1 13Q17-5 33 13Q17 31 1 13Z" fill="#ff5636" stroke="#0e1434" stroke-width="2"/><path d="M10 13h14M13 10v6M17 10v6M21 10v6" stroke="#fff" stroke-width="2"/></svg><div id="plus">+5 yards</div></div>
+  <div class="bi"><div id="lines"></div><div class="ctl"><button class="btn" id="plan">Game plan: 0 yards</button><button class="btn" id="mute" aria-pressed="false">Mute</button></div></div>
+</aside>
+<div id="cardup" aria-hidden="true"></div>
+<dialog id="dlg" aria-labelledby="dh"><div class="pl"><header><div><h3 id="dh" style="font-size:42px">Game plan</h3><p id="dp"></p></div><button class="btn" id="dx">Close</button></header><div class="cols" id="dc"></div></div></dialog>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/job.js"></script>
+<script src="js/work.js"></script>
+<script src="js/film.js"></script>
+<script src="js/run.js"></script>
+<script src="js/resume-data.js"></script>
+<script src="js/resume.js"></script>
+<script src="js/end.js"></script>
+</body>
+</html>

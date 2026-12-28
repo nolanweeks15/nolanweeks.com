@@ -1,0 +1,87 @@
+{
+  "name": "Nolan Weeks",
+  "headline": "Lifecycle marketer and product builder",
+  "summary": "I decide who gets a message, build the thing that sends it, and check that it worked. On my own time I run a web app.",
+  "links": [
+    { "label": "nolanweeks.com", "url": "https://nolanweeks.com" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/nolan-weeks-mba-360b20181" },
+    { "label": "fftradelab.com", "url": "https://fftradelab.com" }
+  ],
+  "work": [
+    {
+      "when": "2022 to now",
+      "title": "Brightree",
+      "intro": "Healthcare software. I run outreach strategy for a national resupply program across email, text and app notifications.",
+      "roles": [
+        ["Advanced Specialist, Business Process Improvement", "July 2024 to now"],
+        ["Senior Operations Specialist", "September 2023 to July 2024"],
+        ["Operations Analyst II", "April 2022 to September 2023"]
+      ],
+      "did": [
+        "Set who gets a message, when, and what it says, then report on what happened.",
+        "Help shape how teams choose who gets each message.",
+        "Moved about 100 client brands onto one shared template while keeping each brand's look.",
+        "Built and kept up regular reporting, and turned it into recommendations.",
+        "Work across product, client and marketing teams to get a change adopted, not just announced."
+      ]
+    },
+    {
+      "when": "2026 to now",
+      "title": "Fantasy Football Trade Lab",
+      "intro": "Founder. A live web app for fantasy football trades, designed and run solo and built by directing AI agents.",
+      "did": [
+        "179 dated releases between September 25 and December 27, 2026, some of them automatic.",
+        "Weekly data that refreshes itself, with a watchdog that opens an issue when a source breaks.",
+        "A welcome series that branches on what each person did, a Monday numbers email, and a 120-event tracking list checked at every build.",
+        "A public track record, an arcade, a season recap and a player model that is still in testing."
+      ]
+    },
+    {
+      "when": "2022 to 2023",
+      "title": "Freelance HubSpot consultant",
+      "did": [
+        "Customized sales, marketing and operations setups for clients.",
+        "Built workflows, custom reports and dashboards, plus training their teams could rewatch.",
+        "Earned 5-star reviews."
+      ]
+    },
+    {
+      "when": "2021 to 2022",
+      "title": "SlickText",
+      "roles": [
+        ["Revenue Operations and Applications Administrator", "August 2021 to April 2022"],
+        ["Revenue Operations Analyst", "May to August 2021"]
+      ],
+      "did": [
+        "Took over the HubSpot rollout one month in and led it through.",
+        "Built lifecycle stages, lead scoring, workflows and dashboards for sales, marketing and support.",
+        "Connected HubSpot to reporting, duplicate-cleanup and sales tools.",
+        "Ran the software the teams worked in."
+      ]
+    },
+    {
+      "when": "2020",
+      "title": "CT Energy Holdings",
+      "intro": "Marketing intern. Market research, proposals and a 30, 60 and 90 day marketing plan."
+    },
+    {
+      "when": "2014 to 2020",
+      "title": "Restaurants, retail and campus",
+      "intro": "Shift lead at Russo's Pizza, student recruiter and IT help desk at Lipscomb, and six more jobs on grills, floors and front doors."
+    }
+  ],
+  "education": [
+    {
+      "when": "2022 to 2023",
+      "title": "MBA, Western Governors University",
+      "intro": "November 2022 to March 2023, while working."
+    },
+    {
+      "when": "2017 to 2021",
+      "title": "BBA, Lipscomb University",
+      "intro": "Corporate management and corporate marketing, cum laude. Founder of the esports club and 2019 vice president of Theta Psi."
+    }
+  ],
+  "certificates": ["HubSpot Inbound Sales", "Google Analytics for Beginners", "Bloomberg Market Concepts", "NASBA Ethical Leadership"],
+  "tools": ["HubSpot", "SQL", "Sisense", "Excel and VBA", "Google Analytics", "n8n", "Supabase", "GitHub Actions", "Netlify", "Claude Code"]
+}
