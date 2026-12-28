@@ -141,7 +141,7 @@ for(const s of document.querySelectorAll('[data-next]')){const me=s.dataset.next
 /* ---------- the stadium ---------- */
 const base=$('base'),fx=$('fx'),bc=base.getContext('2d'),fc=fx.getContext('2d');
 let W=0,H=0,D=1,paint='NOLAN WEEKS',cur=null,flash=0,aimed='lab',ball=null,FY=.36;
-const FAR=.3,SP={lab:[-.46,.5,-1,0],job:[-.155,.42,1,0],work:[.155,.42,-1,1],film:[.46,.5,1,1]};
+const FAR=.24,SP={lab:[-.46,.47,-1,0],job:[-.155,.385,1,0],work:[.155,.385,-1,1],film:[.46,.47,1,1]};
 const geo=(w=W,h=H,f=FY)=>{const hor=h*(f-FAR)/(1-FAR);return{hor,y:s=>hor+(h-hor)*s,half:Math.max(w,h*.95),w,h}};
 function words(c,text,g,y1,y2,w){
   const o=document.createElement('canvas'),k=o.getContext('2d'),fh=Math.ceil((y2-y1)*1.5),F=`900 ${fh*1.25}px "Saira Extra Condensed","Arial Narrow",Impact,sans-serif`;
@@ -151,31 +151,47 @@ function words(c,text,g,y1,y2,w){
 }
 function scene(text,w=W,h=H,f=FY,d=D,mini=false){
   const o=document.createElement('canvas');o.width=w;o.height=h;const c=o.getContext('2d'),g=geo(w,h,f),fy=g.y(FAR);
-  const sky=c.createLinearGradient(0,0,0,fy);sky.addColorStop(0,'#0b1030');sky.addColorStop(1,'#1c2a78');c.fillStyle=sky;c.fillRect(0,0,w,fy);
-  const rnd=rng(7),cols=['#5f7bff','#8ea2ff','#dfe6ff','#3650c4','#ff5636','#2b3b96'],top=fy*.34,st=5*d;
-  c.fillStyle='#121a4c';c.fillRect(0,top,w,fy-top);
-  for(let y=top;y<fy-9*d;y+=st)for(let x=rnd()*st;x<w;x+=st){if(rnd()<.16)continue;c.fillStyle=cols[Math.floor(rnd()**1.7*6)];c.globalAlpha=.3+.5*rnd();c.beginPath();c.arc(x,y+rnd()*2*d,1.55*d,0,7);c.fill()}
-  c.globalAlpha=1;c.fillStyle='#e8edff';c.fillRect(0,fy-8*d,w,8*d);
-  if(w/d>900||mini)for(const px of[.09,.91]){const x=w*px,y=fy*.24,gl=c.createRadialGradient(x,y,0,x,y,w*.18);gl.addColorStop(0,'rgba(200,214,255,.7)');gl.addColorStop(1,'rgba(200,214,255,0)');c.fillStyle=gl;c.fillRect(0,0,w,fy);c.fillStyle='#070b22';c.fillRect(x-2*d,y,4*d,fy*.3);c.fillStyle='#fff';for(let i=0;i<4;i++)for(let j=0;j<2;j++){c.beginPath();c.arc(x+(i-1.5)*9*d,y+(j-.5)*9*d,3.3*d,0,7);c.fill()}}
-  c.save();c.beginPath();c.rect(0,fy,w,h-fy);c.clip();c.fillStyle='#2148e8';c.fillRect(0,fy,w,h);
-  // looking downfield: yard lines run across, five yards apart, and bunch up with distance
-  const SL=.95,N=10,X=(u,s)=>w/2+u*g.half*s,Z=(1/FAR-1)/N,S=k=>1/(1+k*Z);
-  const quad=(k1,k2,u1,u2,col)=>{const a=S(k1),b=S(k2);c.fillStyle=col;c.beginPath();c.moveTo(X(u1,b),g.y(b));c.lineTo(X(u2,b),g.y(b));c.lineTo(X(u2,a),g.y(a));c.lineTo(X(u1,a),g.y(a));c.fill()};
-  for(let k=0;k<N;k++)if(k%2)quad(k,k+1,-4,4,'#1c3fd4');
-  for(const m of[-1,1]){quad(0,N,m*SL,m*4,'#16309f');quad(0,N,m*SL,m*(SL+.03),'#fff')}
-  const thick=.028,LN='rgba(255,255,255,.45)',ha=w/d<620&&!mini?.09:.13,w1=mini?fy+(h-fy)*.18:h*(w/d<620?.7:.665),w2=mini?fy+(h-fy)*.82:h*.845;
-  for(let k=1;k<N;k++)quad(k-thick,k+thick,-SL,SL,LN);
-  for(let k=0;k<N*5;k++)if(k%5)for(const u of[-ha,ha,-SL+.035,SL-.035])if(Math.abs(u)>.5||g.y(S(k/5))<w1-3*d||g.y(S(k/5))>w2+6*d)quad(k/5-thick*.8,k/5+thick*.8,u-.018,u+.018,LN);
-  c.fillStyle='#fff';c.fillRect(0,fy,w,4*d);
+  const X=(u,s)=>w/2+u*g.half*s,V=(s,e)=>g.hor+(h-g.hor)*s*(1-e),rnd=rng(7);
+  // everything sits at (sideways u, height e, distance z) and shares one camera with the field
+  const sky=c.createLinearGradient(0,0,0,fy);sky.addColorStop(0,'#070b22');sky.addColorStop(.75,'#2a3b9e');c.fillStyle=sky;c.fillRect(0,0,w,fy+2);
+  const ring=(o,e)=>{const U=1.15+o,zf=1/FAR+.4+o*2.2,q=.6+o,zc=zf-q*2.2,L=[];
+    for(let i=0;i<=24;i++)L.push([-U,1/(1.2+(1/zc-1.2)*i/24)]);for(let i=1;i<=18;i++){const a=i/18*Math.PI/2;L.push([-(U-q)-q*Math.cos(a),zc+q*2.2*Math.sin(a)])}
+    for(let i=1;i<8;i++)L.push([-(U-q)*(1-i/8),zf]);const M=L.map(([u,z])=>[-u,z]).reverse();L.push([0,zf],...M);return L.map(([u,z])=>[X(u,1/z),V(1/z,e),1/z])};
+  const strip=(A,B,col)=>{c.fillStyle=col;c.beginPath();A.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));for(let i=B.length-1;i>=0;i--)c.lineTo(B[i][0],B[i][1]);c.fill()};
+  const cols=['#5f7bff','#8ea2ff','#dfe6ff','#3650c4','#ff5636','#2b3b96'];
+  const deck=(o1,e1,o2,e2,rows,bg)=>{const A=ring(o1,e1),B=ring(o2,e2);strip(A,B,bg);
+    for(let r=rows-1;r>=0;r--){const v=(r+.5)/rows,P=ring(o1+(o2-o1)*v,e1+(e2-e1)*v);let need=0;
+      for(let i=1;i<P.length;i++){const[p,q]=[P[i-1],P[i]],len=Math.hypot(q[0]-p[0],q[1]-p[1]);if(Math.max(p[0],q[0])<-9||Math.min(p[0],q[0])>w+9)continue;
+        while(need<len){const m=need/len,s=p[2]+(q[2]-p[2])*m,R=Math.min(7.4*s,3)*d;need+=R*3.1;if(rnd()<.12)continue;c.fillStyle=cols[Math.floor(rnd()**1.7*6)];c.globalAlpha=.4+.5*rnd();c.beginPath();c.arc(p[0]+(q[0]-p[0])*m,p[1]+(q[1]-p[1])*m+(rnd()-.5)*R,R,0,7);c.fill()}need-=len}}
+    c.globalAlpha=1;c.strokeStyle='#0a1036';for(let i=2;i<A.length;i+=i>24&&i<A.length-25?4:3){c.lineWidth=Math.max(1.2,9*A[i][2])*d;c.beginPath();c.moveTo(A[i][0],A[i][1]);c.lineTo(B[i][0],B[i][1]);c.stroke()}};
+  const tower=(u,z,big)=>{const s=1/z,x=X(u,s),y=V(s,1.2),k=big*d,ty=Math.max(16*k,y-46*k),gl=c.createRadialGradient(x,ty,0,x,ty,150*k);gl.addColorStop(0,'rgba(214,225,255,.75)');gl.addColorStop(1,'rgba(200,214,255,0)');c.fillStyle=gl;c.fillRect(x-150*k,ty-150*k,300*k,300*k);c.fillStyle='#05081c';c.fillRect(x-2.5*k,ty,5*k,y-ty+30*k);c.fillRect(x-25*k,ty-11*k,50*k,22*k);c.fillStyle='#fff';for(let i=0;i<5;i++)for(let j=0;j<2;j++){c.beginPath();c.arc(x+(i-2)*9.4*k,ty+(j-.5)*9.4*k,3.4*k,0,7);c.fill()}};
+  const tz=1/FAR+1.1;for(const m of[-1,1]){tower(m*.98,tz,mini?.5:w/d>900?1:.62);if(w/d>900)tower(m*1.42,tz-1.2,1.2)}
+  strip(ring(.95,1.13),ring(1,1.24),'#0a1036');strip(ring(1,1.215),ring(1,1.24),'#aebcff');
+  deck(.5,.68,.95,1.15,w/d>900?9:8,'#141d58');
+  strip(ring(.42,.5),ring(.5,.7),'#070b22');strip(ring(.43,.55),ring(.43,.63),'#ff5636');
+  deck(.04,.13,.42,.55,w/d>900?10:8,'#182468');
+  const G=ring(0,0);c.fillStyle='#16309f';c.beginPath();G.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.lineTo(w*2,h*2);c.lineTo(-w,h*2);c.fill();
+  strip(G,ring(0,.13),'#0b1240');strip(ring(0,.115),ring(0,.14),'#e8edff');
+  // looking downfield: yard lines run across, five yards apart, and bunch up with distance. The last two bands are the end zone.
+  const SL=.95,N=8,GL=6,Z=(1/FAR-1)/N,S=k=>1/(1+k*Z);
+  const quad=(k1,k2,u1,u2,col,sh=0)=>{const a=S(k1),b=S(k2);c.fillStyle=col;c.beginPath();c.moveTo(X(u1+sh,b),g.y(b));c.lineTo(X(u2+sh,b),g.y(b));c.lineTo(X(u2,a),g.y(a));c.lineTo(X(u1,a),g.y(a));c.fill()};
+  quad(-.3,GL,-SL,SL,'#2148e8');for(let k=1;k<GL;k+=2)quad(k,k+1,-SL,SL,'#1c3fd4');
+  quad(GL,N,-SL,SL,'#ff5636');for(let i=0;i<12;i++){const u=-SL+i*(2*SL-.1)/12;quad(GL,N,u,u+.075,'#e0401f',.1)}
+  for(const m of[-1,1])quad(-.3,N,m*SL,m*(SL+.03),'#fff');
+  const thick=.018,LN='rgba(255,255,255,.45)',ha=w/d<620&&!mini?.09:.13,w1=mini?fy+(h-fy)*.2:h*(w/d<620?.72:.665),w2=mini?fy+(h-fy)*.82:h*(w/d<620?.85:.845);
+  for(let k=1;k<GL;k++)quad(k-thick,k+thick,-SL,SL,LN);quad(GL-.03,GL+.03,-SL,SL,'#fff');quad(N-.04,N+.04,-SL-.03,SL+.03,'#fff');
+  for(let k=0;k<GL*5;k++)if(k%5)for(const u of[-ha,ha,-SL+.035,SL-.035])if(Math.abs(u)>.5||g.y(S(k/5))<w1-3*d||g.y(S(k/5))>w2+6*d)quad(k/5-thick*.8,k/5+thick*.8,u-.018,u+.018,LN);
+  // goalposts: crossbar at ten feet, uprights eighteen and a half apart
+  {const s=S(N)*.985,ft=.95*g.half*s/80,y=g.y(s),x=w/2,T=Math.max(2.4*d,1.2*ft);c.fillStyle='#ffd23e';c.fillRect(x-T*.7,y-10*ft,T*1.4,10*ft);c.fillRect(x-9.25*ft-T/2,y-10*ft-T/2,18.5*ft+T,T);for(const m of[-1,1])c.fillRect(x+m*9.25*ft-T/2,y-30*ft,T,20*ft)}
   words(c,text,g,w1,w2,Math.min(w*.92,h*(mini?1.5:1.25)));
-  c.restore();return o;
+  return o;
 }
-const spot=k=>{const[u,s,px,py]=SP[k],g=geo();if(W/D<620)return[W/2+px*W*.25,g.y(FAR)+(py?146:72)*D];return[W/2+u*Math.min(W*.86,H*1.9),g.y(s+.045)]};
+const spot=k=>{const[u,s,px,py]=SP[k],g=geo();if(W/D<620)return[W/2+px*W*.25,g.y(FAR)+(py?168:94)*D];return[W/2+u*Math.min(W*.86,H*1.9),g.y(s+.045)]};
 const qb=()=>[W/2,H-26*D];
 function place(){for(const b of document.querySelectorAll('.rc')){const[x,y]=spot(b.dataset.p);b.style.left=x/D+'px';b.style.top=(y/D-15)+'px'}}
 function size(){
   D=Math.min(devicePixelRatio||1,2);const b=$('stage').getBoundingClientRect(),w=Math.round(b.width*D),h=Math.round(b.height*D);if(w===W&&h===H||!w)return;
-  W=w;H=h;for(const c of[base,fx]){c.width=W;c.height=H}FY=Math.min(.44,Math.max(.33,($('board').offsetHeight+30)*D/H));cur=scene(paint);bc.drawImage(cur,0,0);place();
+  W=w;H=h;for(const c of[base,fx]){c.width=W;c.height=H}FY=Math.min(.44,Math.max(.33,($('board').offsetHeight+(W/D<620?30:104))*D/H));cur=scene(paint);bc.drawImage(cur,0,0);place();
 }
 function mini(){const c=$('mini'),w=760,h=520;c.width=w;c.height=h;c.getContext('2d').drawImage(scene(paint,w,h,.3,1.4,true),0,0)}
 function setPaint(t){paint=t;cur=scene(paint);bc.drawImage(cur,0,0);mini()}
@@ -185,7 +201,7 @@ function frame(t){
   if(scrollY<innerHeight&&!document.hidden&&W){
     fc.clearRect(0,0,W,H);const q=qb();
     if(flash>0){flash--;fc.fillStyle='#fff';for(let i=0;i<8;i++){fc.beginPath();fc.arc(Math.random()*W,H*FY*(.36+Math.random()*.55),(1+Math.random()*4)*D,0,7);fc.fill()}}
-    for(const k in SP){const[x,y]=spot(k),z=D*SP[k][1]*1.5;fc.fillStyle='rgba(5,9,40,.45)';fc.beginPath();fc.ellipse(x+6*z,y+3*z,24*z,8*z,0,0,7);fc.fill();fc.fillStyle='#fff';fc.beginPath();fc.ellipse(x,y,22*z,8*z,0,0,7);fc.fill();fc.fillRect(x-1.5*z,y-20*z,3*z,20*z)}
+    for(const k in SP){const[x,y]=spot(k),z=D*SP[k][1]*1.6;fc.fillStyle='rgba(5,9,40,.45)';fc.beginPath();fc.ellipse(x+6*z,y+3*z,24*z,8*z,0,0,7);fc.fill();fc.fillStyle='#fff';fc.beginPath();fc.ellipse(x,y,22*z,8*z,0,0,7);fc.fill();fc.fillRect(x-1.5*z,y-20*z,3*z,20*z)}
     if(!ball&&aimed){const e=spot(aimed),n=26,off=still?0:(t/900)%1;fc.fillStyle='#fff';for(let i=0;i<n;i++){const k=(i+off)/n,[x,y]=arc(q,e,k,H*.07);if(k<.06||k>.96)continue;fc.beginPath();fc.arc(x,y,(4.4-2.4*k)*D,0,7);fc.fill()}}
     if(ball){const k=Math.min(1,(t-ball.t)/ball.ms),[x,y]=arc(q,ball.to,k,H*.15);football(fc,x,y,D*(1.25-.6*k),t/70);if(k>=1){const f=ball.end;ball=null;f()}}
     else{fc.fillStyle='rgba(5,9,40,.4)';fc.beginPath();fc.ellipse(q[0],q[1]+17*D,26*D,6*D,0,0,7);fc.fill();football(fc,q[0],q[1],D*1.35,-.25+(still?0:Math.sin(t/260)*.09))}

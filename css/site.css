@@ -215,6 +215,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 10px
 #rep dl{display:grid;grid-template-columns:1fr auto;gap:0}#rep dt,#rep dd{padding:7px 0;border-top:1px solid var(--line)}#rep dd{font-weight:600;text-align:right}
 .foot{color:#c3ccf6;font-size:15px;margin-top:26px;max-width:70ch}
 
+@media(min-width:601px) and (max-width:1000px){#lines{height:92px}#lines p{font-size:16px}}
 @media(max-width:860px){
  .two,.deal,.desk,.try,.fr{grid-template-columns:minmax(0,1fr)}
  #yard{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
