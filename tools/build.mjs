@@ -33,7 +33,7 @@ const page = `<!DOCTYPE html>
 <meta property="og:title" content="${esc(r.name)}, resume">
 <meta property="og:description" content="${esc(r.summary)}">
 <meta property="og:url" content="https://nolanweeks.com/resume/">
-<meta property="og:image" content="https://nolanweeks.com/img/preview.png">
+<meta property="og:image" content="https://nolanweeks.com/img/preview.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/fonts.css">
