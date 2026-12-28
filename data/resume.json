@@ -4,6 +4,7 @@
   "summary": "I decide who gets a message, build the thing that sends it, and check that it worked. On my own time I run a web app.",
   "links": [
     { "label": "nolanweeks.com", "url": "https://nolanweeks.com" },
+    { "label": "hello@nolanweeks.com", "url": "mailto:hello@nolanweeks.com" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/nolan-weeks-mba-360b20181" },
     { "label": "fftradelab.com", "url": "https://fftradelab.com" }
   ],
