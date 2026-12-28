@@ -158,11 +158,16 @@ function scene(text,w=W,h=H,f=FY,d=D,mini=false){
   c.globalAlpha=1;c.fillStyle='#e8edff';c.fillRect(0,fy-8*d,w,8*d);
   if(w/d>900||mini)for(const px of[.09,.91]){const x=w*px,y=fy*.24,gl=c.createRadialGradient(x,y,0,x,y,w*.18);gl.addColorStop(0,'rgba(200,214,255,.7)');gl.addColorStop(1,'rgba(200,214,255,0)');c.fillStyle=gl;c.fillRect(0,0,w,fy);c.fillStyle='#070b22';c.fillRect(x-2*d,y,4*d,fy*.3);c.fillStyle='#fff';for(let i=0;i<4;i++)for(let j=0;j<2;j++){c.beginPath();c.arc(x+(i-1.5)*9*d,y+(j-.5)*9*d,3.3*d,0,7);c.fill()}}
   c.save();c.beginPath();c.rect(0,fy,w,h-fy);c.clip();c.fillStyle='#2148e8';c.fillRect(0,fy,w,h);
-  const n=12,X=(u,s)=>w/2+u*g.half*s;
-  for(let i=-n;i<n;i+=2){c.fillStyle='#1c3fd4';c.beginPath();c.moveTo(X(i/n*1.9,FAR),fy);c.lineTo(X((i+1)/n*1.9,FAR),fy);c.lineTo(X((i+1)/n*1.9,1),h);c.lineTo(X(i/n*1.9,1),h);c.fill()}
-  c.fillStyle='rgba(255,255,255,.38)';for(let i=-n;i<=n;i++){const u=i/n*1.9,k=.003;c.beginPath();c.moveTo(X(u-k,FAR),fy);c.lineTo(X(u+k,FAR),fy);c.lineTo(X(u+k,1),h);c.lineTo(X(u-k,1),h);c.fill()}
-  c.fillStyle='#fff';c.fillRect(0,fy+3*d,w,3*d);
-  words(c,text,g,mini?fy+(h-fy)*.18:h*(w/d<620?.7:.665),mini?fy+(h-fy)*.82:h*.845,Math.min(w*.92,h*(mini?1.5:1.25)));
+  // looking downfield: yard lines run across, five yards apart, and bunch up with distance
+  const SL=.95,N=10,X=(u,s)=>w/2+u*g.half*s,Z=(1/FAR-1)/N,S=k=>1/(1+k*Z);
+  const quad=(k1,k2,u1,u2,col)=>{const a=S(k1),b=S(k2);c.fillStyle=col;c.beginPath();c.moveTo(X(u1,b),g.y(b));c.lineTo(X(u2,b),g.y(b));c.lineTo(X(u2,a),g.y(a));c.lineTo(X(u1,a),g.y(a));c.fill()};
+  for(let k=0;k<N;k++)if(k%2)quad(k,k+1,-4,4,'#1c3fd4');
+  for(const m of[-1,1]){quad(0,N,m*SL,m*4,'#16309f');quad(0,N,m*SL,m*(SL+.03),'#fff')}
+  const thick=.028,LN='rgba(255,255,255,.45)',ha=w/d<620&&!mini?.09:.13,w1=mini?fy+(h-fy)*.18:h*(w/d<620?.7:.665),w2=mini?fy+(h-fy)*.82:h*.845;
+  for(let k=1;k<N;k++)quad(k-thick,k+thick,-SL,SL,LN);
+  for(let k=0;k<N*5;k++)if(k%5)for(const u of[-ha,ha,-SL+.035,SL-.035])if(Math.abs(u)>.5||g.y(S(k/5))<w1-3*d||g.y(S(k/5))>w2+6*d)quad(k/5-thick*.8,k/5+thick*.8,u-.018,u+.018,LN);
+  c.fillStyle='#fff';c.fillRect(0,fy,w,4*d);
+  words(c,text,g,w1,w2,Math.min(w*.92,h*(mini?1.5:1.25)));
   c.restore();return o;
 }
 const spot=k=>{const[u,s,px,py]=SP[k],g=geo();if(W/D<620)return[W/2+px*W*.25,g.y(FAR)+(py?146:72)*D];return[W/2+u*Math.min(W*.86,H*1.9),g.y(s+.045)]};
